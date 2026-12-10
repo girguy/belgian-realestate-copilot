@@ -174,7 +174,6 @@ constraints = [
     { name = "pyjwt", specifier = "~=2.10.1" },
     { name = "pyodbc", specifier = "~=5.2.0" },
     { name = "pyparsing", specifier = "~=3.2.0" },
-    { name = "pypdf", specifier = ">=7" },
     { name = "pyright", specifier = "~=1.1.394" },
     { name = "pyroaring", specifier = "~=1.0.3" },
     { name = "pytest", specifier = "~=8.3.5" },
@@ -653,7 +652,7 @@ fetch = [
 [package.metadata]
 requires-dist = [
     { name = "beautifulsoup4" },
-    { name = "pypdf" },
+    { name = "pypdf", specifier = ">=7" },
     { name = "pyyaml" },
 ]
 
