@@ -1,0 +1,50 @@
+# Sources of the RAG corpus. One entry per source; adding a source = adding an entry.
+#
+# Fields
+#   id              REG-NN (e.g. WAL-01). Folder name in the landing volume and for_each input:
+#                   never rename or reuse an id.
+#   url             https URL of the page or document.
+#   title           Human-readable title, used in the chunks' contextual header.
+#   publisher       Organisation that publishes the source.
+#   authority       official     = government / public administration
+#                   professional = professional body (e.g. notaries), not a government source
+#   region          wallonie | bruxelles | flandre | federal
+#   topics          one or more of: registration_duties, residential_leases, epb,
+#                   renovation_grants, cadastral_income, property_tax
+#   language        fr | nl
+#   format          html | pdf (checked by stage 1 against the downloaded content)
+#   effective_from  optional, YYYY-MM-DD: date from which the rules described apply
+#                   (editorial fact, not the fetch date)
+#   enabled         optional, default true; false keeps the history but stops ingestion
+
+sources:
+  - id: WAL-01
+    url: https://wallonie.be/fr/vivre-en-wallonie/habitat-et-energie/fiscalite-immobiliere
+    title: Fiscalité immobilière
+    publisher: Service public de Wallonie (SPW)
+    authority: official
+    region: wallonie
+    topics: [registration_duties, property_tax, cadastral_income]
+    language: fr
+    format: html
+
+  - id: WAL-02
+    url: https://www.wallonie.be/sites/default/files/2024-12/R%C3%A9forme_droits_enregistrement-FAQ.pdf
+    title: Réforme des droits d'enregistrement - FAQ
+    publisher: Service public de Wallonie (SPW)
+    authority: official
+    region: wallonie
+    topics: [registration_duties]
+    language: fr
+    format: pdf
+    effective_from: 2025-01-01
+
+  - id: WAL-04
+    url: https://www.notaire.be/immobilier/les-droits-denregistrement-abattements-et-taux-reduits/droits-denregistrement-en-region-wallonne
+    title: Droits d'enregistrement en Région wallonne
+    publisher: Fednot (notaire.be)
+    authority: professional
+    region: wallonie
+    topics: [registration_duties]
+    language: fr
+    format: html

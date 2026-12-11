@@ -5,6 +5,7 @@ requires-python = "==3.12.*"
 
 dependencies = [
     "pyyaml",
+    "pydantic>=2",
     "beautifulsoup4",
     "pypdf>=7",
 ]
